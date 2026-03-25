@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAROU NEGOCE AUTO</title>
+<meta name="description" content="MAROU NEGOCE AUTO - Votre specialiste vehicules occasion. Vehicules garantis, controles, au meilleur prix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A1628;
+  --blue: #1A3A6B;
+  --accent: #E8B84B;
+  --accent2: #C94C2E;
+  --light: #F5F3EE;
+  --white: #FFFFFF;
+  --gray: #6B7280;
+  --border: #E5E0D8;
+  --success: #10B981;
+  --danger: #EF4444;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--light);color:var(--navy);min-height:100vh}
+.hidden{display:none!important}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+img{max-width:100%;display:block}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--navy);color:rgba(255,255,255,.6);font-size:12px;padding:6px 24px;display:flex;justify-content:space-between;align-items:center}
+.topbar span{display:flex;align-items:center;gap:6px}
+
+/* ── NAV ── */
+nav{background:var(--white);border-bottom:3px solid var(--accent);padding:0 24px;display:flex;align-items:center;height:64px;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(10,22,40,.08)}
+.nav-logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-icon{width:42px;height:42px;background:var(--navy);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px}
+.logo-icon span{display:block;background:var(--accent);height:3px;width:28px;border-radius:2px}
+.logo-icon span:nth-child(2){width:20px}
+.logo-text{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;color:var(--navy);line-height:1.1;letter-spacing:.02em}
+.logo-text small{display:block;font-size:10px;font-weight:600;color:var(--gray);letter-spacing:.12em;text-transform:uppercase}
+.nav-menu{display:flex;gap:2px;margin:0 auto}
+.nav-link{padding:6px 14px;border-radius:4px;font-size:14px;font-weight:500;color:var(--gray);border:none;background:none;transition:all .2s}
+.nav-link:hover,.nav-link.active{color:var(--navy);background:var(--light)}
+.nav-link.active{font-weight:600}
+.nav-actions{display:flex;gap:8px;align-items:center;margin-left:24px}
+.btn{padding:8px 18px;border-radius:5px;font-size:13px;font-weight:600;border:none;transition:all .2s;font-family:'Barlow',sans-serif;letter-spacing:.02em}
+.btn-primary{background:var(--accent);color:var(--navy)}
+.btn-primary:hover{background:#d4a53d}
+.btn-outline{background:none;border:1.5px solid var(--navy);color:var(--navy)}
+.btn-outline:hover{background:var(--navy);color:var(--white)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-navy:hover{background:var(--blue)}
+.btn-danger{background:var(--danger);color:var(--white)}
+.btn-sm{padding:5px 12px;font-size:12px}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── HERO ── */
+.hero{background:var(--navy);padding:56px 24px 48px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;width:40%;height:100%;background:linear-gradient(135deg,transparent 50%,rgba(232,184,75,.06) 50%)}
+.hero-inner{max-width:960px;margin:0 auto}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(232,184,75,.15);border:1px solid rgba(232,184,75,.3);color:var(--accent);padding:5px 12px;border-radius:3px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,6vw,60px);font-weight:800;color:var(--white);line-height:1.05;margin-bottom:8px;letter-spacing:.01em}
+.hero h1 span{color:var(--accent)}
+.hero-sub{color:rgba(255,255,255,.55);font-size:16px;margin-bottom:32px;max-width:480px}
+
+/* ── SEARCH BOX ── */
+.search-box{background:var(--white);border-radius:8px;padding:20px;max-width:700px;box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.search-title{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+.search-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.search-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.field-wrap{position:relative}
+.field-label{font-size:11px;font-weight:600;color:var(--gray);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.field-input{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:5px;font-size:13px;font-family:'Barlow',sans-serif;color:var(--navy);background:var(--light);outline:none;transition:border .2s}
+.field-input:focus{border-color:var(--accent);background:var(--white)}
+.suggestions-list{position:absolute;top:100%;left:0;right:0;background:var(--white);border:1.5px solid var(--accent);border-top:none;border-radius:0 0 5px 5px;z-index:100;max-height:180px;overflow-y:auto;display:none;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.suggestions-list.open{display:block}
+.sug-item{padding:9px 12px;font-size:13px;cursor:pointer;color:var(--navy);border-bottom:1px solid var(--border);transition:background .15s}
+.sug-item:last-child{border-bottom:none}
+.sug-item:hover{background:var(--light)}
+.sug-match{color:var(--accent2);font-weight:700}
+.search-btn{width:100%;padding:12px;background:var(--accent);color:var(--navy);border:none;border-radius:5px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.search-btn:hover{background:#d4a53d}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--blue);padding:16px 24px}
+.trust-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.trust-item{display:flex;align-items:center;gap:10px}
+.trust-icon{width:36px;height:36px;background:rgba(232,184,75,.15);border:1px solid rgba(232,184,75,.3);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.trust-text{color:var(--white)}
+.trust-title{font-size:13px;font-weight:600;line-height:1.2}
+.trust-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:1px}
+
+/* ── SECTION ── */
+.section{padding:48px 24px}
+.section-inner{max-width:960px;margin:0 auto}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;gap:16px}
+.section-tag{font-size:11px;font-weight:700;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(24px,4vw,34px);font-weight:800;color:var(--navy);line-height:1.1}
+
+/* ── CARS GRID ── */
+.cars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.car-card{background:var(--white);border-radius:8px;overflow:hidden;border:1px solid var(--border);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.car-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(10,22,40,.12)}
+.car-photo{width:100%;height:180px;object-fit:cover;background:var(--light);display:block}
+.car-photo-placeholder{width:100%;height:180px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,var(--light),var(--border))}
+.car-body{padding:14px}
+.car-badges{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+.badge{padding:3px 8px;border-radius:3px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.badge-new{background:#DCFCE7;color:#166534}
+.badge-promo{background:#FEF9C3;color:#854D0E}
+.badge-reserve{background:#FEE2E2;color:#991B1B}
+.badge-vendu{background:#F3F4F6;color:#4B5563}
+.car-name{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;color:var(--navy);margin-bottom:4px;line-height:1.1}
+.car-specs{display:flex;gap:10px;font-size:12px;color:var(--gray);margin-bottom:10px;flex-wrap:wrap}
+.car-specs span{display:flex;align-items:center;gap:3px}
+.car-price-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.car-price{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;color:var(--accent2)}
+.car-price-old{font-size:13px;color:var(--gray);text-decoration:line-through}
+.car-warranty{font-size:11px;color:var(--success);font-weight:600;background:#DCFCE7;padding:2px 7px;border-radius:3px}
+
+/* ── FILTERS ── */
+.filters-bar{background:var(--white);border-bottom:1px solid var(--border);padding:10px 24px;position:sticky;top:64px;z-index:100}
+.filters-inner{max-width:960px;margin:0 auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.filter-chip{padding:5px 12px;border-radius:20px;border:1.5px solid var(--border);background:none;font-size:12px;font-weight:600;color:var(--gray);cursor:pointer;transition:all .15s;font-family:'Barlow',sans-serif}
+.filter-chip:hover,.filter-chip.active{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.filter-count{margin-left:auto;font-size:12px;color:var(--gray);font-weight:500}
+
+/* ── DETAIL ── */
+.detail-back{padding:16px 24px;max-width:960px;margin:0 auto}
+.detail-back button{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray);background:none;border:none;font-family:'Barlow',sans-serif;font-weight:500}
+.detail-back button:hover{color:var(--navy)}
+.detail-layout{display:grid;grid-template-columns:1fr 340px;gap:28px;padding:0 24px 40px;max-width:960px;margin:0 auto}
+.detail-gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.gallery-main-img{grid-column:span 2;width:100%;height:280px;object-fit:cover;border-radius:8px;background:var(--light)}
+.gallery-main-ph{grid-column:span 2;height:280px;border-radius:8px;background:linear-gradient(135deg,#1A3A6B,#0A1628);display:flex;align-items:center;justify-content:center;font-size:72px}
+.gallery-thumb-img{width:100%;height:100px;object-fit:cover;border-radius:5px;cursor:pointer;transition:opacity .2s}
+.gallery-thumb-img:hover{opacity:.8}
+.detail-title{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.detail-sub{font-size:14px;color:var(--gray);margin-bottom:16px}
+.detail-price{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:800;color:var(--accent2);margin-bottom:20px}
+.detail-price small{font-size:18px;color:var(--gray);text-decoration:line-through;margin-left:8px;font-weight:400}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.spec-item{background:var(--light);border:1px solid var(--border);border-radius:5px;padding:10px 12px}
+.spec-label{font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+.spec-value{font-size:14px;font-weight:600;color:var(--navy)}
+.history-block{background:var(--navy);border-radius:8px;padding:16px;margin-bottom:20px}
+.history-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:12px}
+.history-item{display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.7);padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.history-item:last-child{border-bottom:none}
+.history-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.contact-card{background:var(--white);border:1.5px solid var(--border);border-radius:8px;padding:20px;position:sticky;top:80px}
+.contact-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:16px}
+.contact-action{display:flex;align-items:center;gap:8px;padding:12px 14px;border-radius:6px;font-size:14px;font-weight:600;margin-bottom:8px;border:none;cursor:pointer;width:100%;font-family:'Barlow',sans-serif;transition:all .2s}
+.action-call{background:#DCFCE7;color:#166534}
+.action-call:hover{background:#BBF7D0}
+.action-wa{background:#DCFCE7;color:#166534}
+.action-wa:hover{background:#BBF7D0}
+.contact-form{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.form-group{margin-bottom:10px}
+.form-label{font-size:11px;font-weight:700;color:var(--gray);display:block;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.form-input{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:5px;font-size:13px;font-family:'Barlow',sans-serif;color:var(--navy);outline:none;transition:border .2s}
+.form-input:focus{border-color:var(--accent)}
+.form-textarea{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:5px;font-size:13px;font-family:'Barlow',sans-serif;color:var(--navy);outline:none;resize:vertical;transition:border .2s}
+.form-textarea:focus{border-color:var(--accent)}
+.form-submit{width:100%;padding:12px;background:var(--accent);color:var(--navy);border:none;border-radius:5px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;margin-top:4px}
+.form-submit:hover{background:#d4a53d}
+
+/* ── ABOUT ── */
+.about-hero{background:var(--navy);padding:48px 24px;text-align:center}
+.about-hero h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,5vw,46px);font-weight:800;color:var(--white);margin-bottom:8px}
+.about-hero p{color:rgba(255,255,255,.55);max-width:480px;margin:0 auto}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:20px;text-align:center}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:800;color:var(--accent2)}
+.stat-label{font-size:12px;color:var(--gray);margin-top:4px}
+.engagements{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.engagement-item{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:16px;display:flex;gap:12px}
+.eng-icon{font-size:24px;flex-shrink:0}
+.eng-title{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.eng-text{font-size:12px;color:var(--gray);line-height:1.5}
+
+/* ── CONTACT PAGE ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.info-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:12px}
+.info-label{font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.info-val{font-size:15px;font-weight:600;color:var(--navy)}
+.map-ph{background:var(--navy);border-radius:8px;height:180px;display:flex;align-items:center;justify-content:center;font-size:13px;color:rgba(255,255,255,.4);margin-bottom:12px}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);padding:32px 24px}
+.footer-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--white)}
+.footer-logo small{display:block;font-size:10px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-link{font-size:12px;color:rgba(255,255,255,.4);background:none;border:none;cursor:pointer;font-family:'Barlow',sans-serif}
+.footer-link:hover{color:rgba(255,255,255,.8)}
+.footer-bottom{font-size:11px;color:rgba(255,255,255,.25);margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:var(--white);padding:12px 18px;border-radius:6px;font-size:13px;z-index:9999;opacity:0;transform:translateY(8px);transition:all .3s;pointer-events:none;border-left:3px solid var(--accent);max-width:300px}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ── ADMIN LOGIN ── */
+.admin-login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy);padding:20px}
+.admin-login-box{background:var(--white);border-radius:10px;padding:36px 32px;width:100%;max-width:360px}
+.admin-login-logo{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--navy);margin-bottom:4px}
+.admin-login-sub{font-size:13px;color:var(--gray);margin-bottom:28px}
+.admin-login-err{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA;border-radius:5px;padding:8px 12px;font-size:12px;margin-bottom:12px;display:none}
+
+/* ── ADMIN PANEL ── */
+.admin-layout{display:flex;min-height:100vh;background:var(--light)}
+.admin-sidebar{width:220px;flex-shrink:0;background:var(--navy);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.admin-sidebar-logo{padding:20px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.admin-sidebar-brand{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;color:var(--white)}
+.admin-sidebar-sub{font-size:10px;color:rgba(255,255,255,.35);margin-top:1px;letter-spacing:.06em;text-transform:uppercase}
+.admin-nav{padding:12px 8px;flex:1}
+.admin-nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;font-size:13px;font-weight:500;color:rgba(255,255,255,.55);border:none;background:none;cursor:pointer;width:100%;text-align:left;font-family:'Barlow',sans-serif;margin-bottom:3px;transition:all .15s}
+.admin-nav-item:hover,.admin-nav-item.active{background:rgba(255,255,255,.08);color:var(--white)}
+.admin-nav-item.active{color:var(--accent)}
+.admin-nav-icon{font-size:16px;width:18px;text-align:center;flex-shrink:0}
+.admin-sidebar-footer{padding:12px 8px;border-top:1px solid rgba(255,255,255,.08)}
+.admin-logout{width:100%;padding:8px 12px;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.25);border-radius:6px;color:#FCA5A5;font-size:12px;cursor:pointer;font-family:'Barlow',sans-serif}
+.admin-logout:hover{background:rgba(239,68,68,.25)}
+.admin-main{flex:1;overflow:auto;min-width:0}
+.admin-topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.admin-topbar-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--navy)}
+.admin-content{padding:20px 24px}
+
+/* ── ADMIN STATS ── */
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.admin-stat{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:16px}
+.admin-stat-label{font-size:11px;color:var(--gray);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.admin-stat-val{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;color:var(--navy)}
+.admin-stat-sub{font-size:11px;color:var(--gray);margin-top:2px}
+
+/* ── ADMIN TABLE ── */
+.admin-card{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:20px}
+.admin-card-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-card-title{font-size:15px;font-weight:700;color:var(--navy);font-family:'Barlow Condensed',sans-serif}
+.admin-search{padding:7px 12px;border:1.5px solid var(--border);border-radius:5px;font-size:12px;font-family:'Barlow',sans-serif;outline:none;width:180px;color:var(--navy);background:var(--light)}
+.admin-search:focus{border-color:var(--accent);background:var(--white)}
+table{width:100%;border-collapse:collapse}
+th{padding:10px 14px;text-align:left;font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.08em;background:var(--light);border-bottom:1px solid var(--border)}
+td{padding:11px 14px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;color:var(--navy)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFAF8}
+.status-badge{padding:3px 8px;border-radius:3px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.status-dispo{background:#DCFCE7;color:#166534}
+.status-reserve{background:#FEF9C3;color:#854D0E}
+.status-vendu{background:#F3F4F6;color:#4B5563}
+.action-btns{display:flex;gap:5px}
+.icon-btn{padding:4px 9px;border-radius:4px;border:1px solid var(--border);background:var(--white);font-size:11px;cursor:pointer;color:var(--gray);font-family:'Barlow',sans-serif;font-weight:600;transition:all .15s}
+.icon-btn:hover{background:var(--light)}
+.icon-btn.edit:hover{color:var(--blue);border-color:var(--blue)}
+.icon-btn.del:hover{color:var(--danger);border-color:var(--danger);background:#FEE2E2}
+
+/* ── ADMIN FORM MODAL ── */
+.modal-backdrop{position:fixed;inset:0;background:rgba(10,22,40,.6);z-index:500;display:none;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
+.modal-backdrop.open{display:flex}
+.modal-box{background:var(--white);border-radius:10px;width:100%;max-width:600px;margin:auto}
+.modal-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--navy)}
+.modal-close{background:none;border:none;font-size:20px;color:var(--gray);cursor:pointer;padding:2px 6px}
+.modal-close:hover{color:var(--navy)}
+.modal-body{padding:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:span 2}
+.modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+
+/* ── ADMIN GARAGE FORM ── */
+.garage-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.garage-form-grid .full{grid-column:span 2}
+
+/* ── PHOTO INPUT ── */
+.photo-url-wrap{display:flex;gap:8px;align-items:flex-start;flex-direction:column}
+.photo-preview{width:100%;height:120px;border:2px dashed var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--light);margin-top:6px}
+.photo-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-preview-text{font-size:12px;color:var(--gray)}
+.photos-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.photo-item{position:relative;border-radius:5px;overflow:hidden;aspect-ratio:4/3}
+.photo-item img{width:100%;height:100%;object-fit:cover}
+.photo-remove{position:absolute;top:4px;right:4px;background:rgba(239,68,68,.9);color:white;border:none;border-radius:50%;width:20px;height:20px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/* ── MESSAGES ── */
+.msg-item{padding:14px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:12px}
+.msg-item:last-child{border-bottom:none}
+.msg-item:hover{background:var(--light)}
+.msg-avatar{width:38px;height:38px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:14px;font-weight:700;flex-shrink:0;font-family:'Barlow Condensed',sans-serif}
+.msg-content{flex:1}
+.msg-name{font-size:14px;font-weight:700;color:var(--navy)}
+.msg-vehicle{font-size:11px;color:var(--gray);margin-bottom:4px}
+.msg-text{font-size:12px;color:var(--gray);line-height:1.5}
+.msg-time{font-size:10px;color:var(--gray);white-space:nowrap}
+.unread .msg-name::after{content:'NOUVEAU';background:var(--accent2);color:white;font-size:8px;padding:1px 5px;border-radius:2px;margin-left:8px;vertical-align:middle;font-weight:700}
+
+@media(max-width:768px){
+  nav{padding:0 12px}
+  .nav-menu{display:none}
+  .hero{padding:32px 12px}
+  .search-grid{grid-template-columns:1fr}
+  .search-grid-2{grid-template-columns:1fr}
+  .trust-inner{grid-template-columns:1fr 1fr}
+  .section{padding:28px 12px}
+  .detail-layout{grid-template-columns:1fr}
+  .admin-layout{flex-direction:column}
+  .admin-sidebar{width:100%;height:auto;position:relative}
+  .admin-stats{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr}
+  .engagements{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:span 1}
+  .garage-form-grid{grid-template-columns:1fr}
+  .garage-form-grid .full{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SITE PUBLIC
+══════════════════════════════════════════ -->
+<div id="site-public">
+
+<!-- TOPBAR -->
+<div class="topbar" id="pub-topbar">
+  <span id="topbar-horaires">Lun–Sam : 9h–19h</span>
+  <span id="topbar-tel">Tel : Non renseigne</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon"><span></span><span></span><span></span></div>
+    <div class="logo-text"><span id="nav-brand">MAROU</span><small id="nav-sub">NEGOCE AUTO</small></div>
+  </div>
+  <div class="nav-menu">
+    <button class="nav-link active" onclick="showPubPage('home')">Accueil</button>
+    <button class="nav-link" onclick="showPubPage('catalogue')">Catalogue</button>
+    <button class="nav-link" onclick="showPubPage('about')">A propos</button>
+    <button class="nav-link" onclick="showPubPage('contact')">Contact</button>
+  </div>
+  <div class="nav-actions">
+    <button class="btn btn-outline btn-sm" onclick="showPubPage('contact')">Nous contacter</button>
+  </div>
+</nav>
+
+<!-- ── HOME ── -->
+<div id="pub-home" class="page active">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">&#9733; Specialiste vehicules occasion</div>
+      <h1>Trouvez votre<br><span id="hero-title">vehicule ideal</span></h1>
+      <p class="hero-sub" id="hero-sub">Vehicules verifies, garantis, au meilleur prix. Reprise et financement disponibles.</p>
+      <div class="search-box">
+        <div class="search-title">Rechercher un vehicule</div>
+        <div class="search-grid">
+          <div class="field-wrap">
+            <label class="field-label">Marque</label>
+            <input class="field-input" id="s-marque" placeholder="ex: Renault" oninput="suggest('marque')" onblur="closeSug('marque',300)" autocomplete="off">
+            <div class="suggestions-list" id="sug-marque"></div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Modele</label>
+            <input class="field-input" id="s-modele" placeholder="ex: Clio" oninput="suggest('modele')" onblur="closeSug('modele',300)" autocomplete="off">
+            <div class="suggestions-list" id="sug-modele"></div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Type</label>
+            <input class="field-input" id="s-type" placeholder="ex: SUV" oninput="suggest('type')" onblur="closeSug('type',300)" autocomplete="off">
+            <div class="suggestions-list" id="sug-type"></div>
+          </div>
+        </div>
+        <div class="search-grid-2">
+          <div class="field-wrap">
+            <label class="field-label">Budget max</label>
+            <input class="field-input" id="s-prix" placeholder="ex: 15000 EUR" oninput="suggest('prix')" onblur="closeSug('prix',300)" autocomplete="off">
+            <div class="suggestions-list" id="sug-prix"></div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label">Km max</label>
+            <input class="field-input" id="s-km" placeholder="ex: 80000 km" oninput="suggest('km')" onblur="closeSug('km',300)" autocomplete="off">
+            <div class="suggestions-list" id="sug-km"></div>
+          </div>
+        </div>
+        <button class="search-btn" onclick="doSearch()">&#128269; Rechercher</button>
+      </div>
+    </div>
+  </div>
+  <div class="trust-bar">
+    <div class="trust-inner" id="trust-bar-content">
+      <div class="trust-item"><div class="trust-icon">&#128737;</div><div class="trust-text"><div class="trust-title">Garantie 12 mois</div><div class="trust-sub">Sur tous les vehicules</div></div></div>
+      <div class="trust-item"><div class="trust-icon">&#10003;</div><div class="trust-text"><div class="trust-title">Historique verifie</div><div class="trust-sub">CT + carnet entretien</div></div></div>
+      <div class="trust-item"><div class="trust-icon">&#128260;</div><div class="trust-text"><div class="trust-title">Reprise possible</div><div class="trust-sub">Estimation sous 24h</div></div></div>
+      <div class="trust-item"><div class="trust-icon">&#128179;</div><div class="trust-text"><div class="trust-title">Financement</div><div class="trust-sub">Reponse en 48h</div></div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-header">
+        <div><div class="section-tag">Nouveautes</div><div class="section-title">Dernieres arrivees</div></div>
+        <button class="btn btn-outline btn-sm" onclick="showPubPage('catalogue')">Voir tout le catalogue</button>
+      </div>
+      <div class="cars-grid" id="home-new-grid"></div>
+    </div>
+  </div>
+  <div class="section" style="background:var(--white);padding-top:32px;padding-bottom:40px">
+    <div class="section-inner">
+      <div class="section-header">
+        <div><div class="section-tag">Bonnes affaires</div><div class="section-title">Vehicules en promotion</div></div>
+      </div>
+      <div class="cars-grid" id="home-promo-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CATALOGUE ── -->
+<div id="pub-catalogue" class="page">
+  <div class="filters-bar">
+    <div class="filters-inner">
+      <button class="filter-chip active" onclick="filterCat('all',this)">Tous</button>
+      <button class="filter-chip" onclick="filterCat('Citadine',this)">Citadine</button>
+      <button class="filter-chip" onclick="filterCat('Berline',this)">Berline</button>
+      <button class="filter-chip" onclick="filterCat('SUV',this)">SUV</button>
+      <button class="filter-chip" onclick="filterCat('Break',this)">Break</button>
+      <button class="filter-chip" onclick="filterCat('Utilitaire',this)">Utilitaire</button>
+      <button class="filter-chip" onclick="filterCat('promo',this)">Promotions</button>
+      <span class="filter-count" id="cat-count"></span>
+    </div>
+  </div>
+  <div class="section"><div class="section-inner"><div class="cars-grid" id="cat-grid"></div></div></div>
+</div>
+
+<!-- ── DETAIL ── -->
+<div id="pub-detail" class="page">
+  <div class="detail-back"><button onclick="showPubPage(lastPubPage||'catalogue')">&#8592; Retour</button></div>
+  <div class="detail-layout" id="detail-content"></div>
+</div>
+
+<!-- ── ABOUT ── -->
+<div id="pub-about" class="page">
+  <div class="about-hero">
+    <h2 id="about-title">MAROU NEGOCE AUTO</h2>
+    <p id="about-desc">Votre specialiste vehicules occasion depuis plus de 15 ans.</p>
+  </div>
+  <div class="section"><div class="section-inner">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num" id="about-stat1">15+</div><div class="stat-label">Annees d'experience</div></div>
+      <div class="stat-card"><div class="stat-num" id="about-stat2">80+</div><div class="stat-label">Vehicules en stock</div></div>
+      <div class="stat-card"><div class="stat-num" id="about-stat3">98%</div><div class="stat-label">Clients satisfaits</div></div>
+    </div>
+    <div class="section-title" style="margin-bottom:16px">Nos engagements</div>
+    <div class="engagements">
+      <div class="engagement-item"><span class="eng-icon">&#128737;</span><div><div class="eng-title">Garantie 12 mois</div><div class="eng-text">Incluse sur tous nos vehicules sans supplement. Reparation ou echange si probleme.</div></div></div>
+      <div class="engagement-item"><span class="eng-icon">&#10003;</span><div><div class="eng-title">Historique verifie</div><div class="eng-text">Controle technique, carnet d'entretien, nombre de proprietaires verifies avant mise en vente.</div></div></div>
+      <div class="engagement-item"><span class="eng-icon">&#128260;</span><div><div class="eng-title">Reprise de vehicule</div><div class="eng-text">Estimation gratuite sous 24h. Paiement immediat a la reprise.</div></div></div>
+      <div class="engagement-item"><span class="eng-icon">&#128179;</span><div><div class="eng-title">Financement facilite</div><div class="eng-text">Partenaires bancaires, reponse en 48h. Etalement possible sur 12 a 60 mois.</div></div></div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ── CONTACT ── -->
+<div id="pub-contact" class="page">
+  <div class="section"><div class="section-inner">
+    <div class="section-title" style="margin-bottom:24px">Nous contacter</div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-card"><div class="info-label">Telephone</div><div class="info-val" id="contact-tel">Non renseigne</div></div>
+        <div class="info-card"><div class="info-label">WhatsApp</div><div class="info-val" id="contact-wa">Non renseigne</div></div>
+        <div class="info-card"><div class="info-label">Email</div><div class="info-val" id="contact-email">Non renseigne</div></div>
+        <div class="info-card"><div class="info-label">Horaires</div><div class="info-val" id="contact-horaires">Non renseigne</div></div>
+        <div class="map-ph">&#128205; Carte Google Maps — renseignez l'adresse dans l'admin</div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-header"><div class="admin-card-title">Envoyer un message</div></div>
+        <div style="padding:16px">
+          <div class="form-group"><label class="form-label">Nom</label><input type="text" class="form-input" id="c-nom" placeholder="Votre nom"></div>
+          <div class="form-group"><label class="form-label">Telephone</label><input type="text" class="form-input" id="c-tel" placeholder="06..."></div>
+          <div class="form-group"><label class="form-label">Sujet</label>
+            <select class="form-input" id="c-sujet"><option>Renseignement vehicule</option><option>Estimation reprise</option><option>Financement</option><option>Autre</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" id="c-msg" rows="4" placeholder="Votre message..."></textarea></div>
+          <button class="form-submit" onclick="sendContactMsg()">Envoyer le message</button>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo"><span id="footer-brand">MAROU NEGOCE AUTO</span><small>Specialiste vehicules occasion</small></div>
+    </div>
+    <div class="footer-links">
+      <button class="footer-link" onclick="showPubPage('about')">Mentions legales</button>
+      <button class="footer-link" onclick="showToast('CGV bientot disponibles')">CGV</button>
+      <button class="footer-link" onclick="showPubPage('contact')">Contact</button>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 MAROU NEGOCE AUTO — Tous droits reserves &nbsp;|&nbsp; <button onclick="showAdminLogin()" style="background:none;border:none;color:rgba(255,255,255,.12);font-size:10px;cursor:pointer;font-family:inherit;padding:0" title="Administration">&#9679;</button></div>
+</footer>
+
+</div><!-- /site-public -->
+
+<!-- ══════════════════════════════════════════
+     ADMIN LOGIN
+══════════════════════════════════════════ -->
+<div id="admin-login" class="hidden">
+  <div class="admin-login-wrap">
+    <div class="admin-login-box">
+      <div class="admin-login-logo">MAROU NEGOCE AUTO</div>
+      <div class="admin-login-sub">Espace administrateur — acces restreint</div>
+      <div class="admin-login-err" id="login-err">Mot de passe incorrect</div>
+      <div class="form-group"><label class="form-label">Mot de passe</label><input type="password" class="form-input" id="admin-pwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAdminLogin()"></div>
+      <button class="btn btn-navy" style="width:100%;margin-top:8px;padding:11px" onclick="doAdminLogin()">Acceder au panel admin</button>
+      <button class="btn" style="width:100%;margin-top:8px;color:var(--gray)" onclick="hideAdmin()">← Retour au site</button>
+      <div style="margin-top:16px;font-size:11px;color:var(--gray);text-align:center">Mot de passe par defaut : <strong>admin2025</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ADMIN PANEL
+══════════════════════════════════════════ -->
+<div id="admin-panel" class="hidden">
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="admin-sidebar-logo">
+        <div class="admin-sidebar-brand">MAROU NEGOCE AUTO</div>
+        <div class="admin-sidebar-sub">Panel Admin</div>
+      </div>
+      <div class="admin-nav">
+        <button class="admin-nav-item active" onclick="showAdminPanel('dashboard',this)"><span class="admin-nav-icon">&#9632;</span> Tableau de bord</button>
+        <button class="admin-nav-item" onclick="showAdminPanel('garage',this)"><span class="admin-nav-icon">&#127968;</span> Mon garage</button>
+        <button class="admin-nav-item" onclick="showAdminPanel('vehicules',this)"><span class="admin-nav-icon">&#128663;</span> Vehicules <span style="margin-left:auto;background:var(--accent);color:var(--navy);font-size:9px;padding:1px 5px;border-radius:8px;font-weight:700" id="veh-count-badge">0</span></button>
+        <button class="admin-nav-item" onclick="showAdminPanel('messages',this)"><span class="admin-nav-icon">&#9993;</span> Messages <span style="margin-left:auto;background:var(--accent2);color:white;font-size:9px;padding:1px 5px;border-radius:8px;font-weight:700" id="msg-count-badge">0</span></button>
+      </div>
+      <div class="admin-sidebar-footer">
+        <button class="admin-logout" onclick="hideAdmin()">&#128274; Se deconnecter</button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+
+      <!-- TOPBAR -->
+      <div class="admin-topbar">
+        <div class="admin-topbar-title" id="admin-topbar-title">Tableau de bord</div>
+        <div style="display:flex;gap:8px" id="admin-topbar-actions"></div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="ap-dashboard" class="admin-content">
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="admin-stat-label">Vehicules en stock</div><div class="admin-stat-val" id="ds-stock">0</div><div class="admin-stat-sub">dont <span id="ds-dispo">0</span> disponibles</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Prix moyen</div><div class="admin-stat-val" id="ds-prix">—</div><div class="admin-stat-sub">vehicules disponibles</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Messages</div><div class="admin-stat-val" id="ds-msg">0</div><div class="admin-stat-sub">demandes clients</div></div>
+          <div class="admin-stat"><div class="admin-stat-label">Vendus ce mois</div><div class="admin-stat-val" id="ds-vendu">0</div><div class="admin-stat-sub">vehicules</div></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header"><div class="admin-card-title">Apercu du stock</div><button class="btn btn-primary btn-sm" onclick="showAdminPanel('vehicules',null);openVehModal()">+ Ajouter vehicule</button></div>
+          <div id="dash-veh-preview"></div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header"><div class="admin-card-title">Derniers messages</div></div>
+          <div id="dash-msg-preview"></div>
+        </div>
+      </div>
+
+      <!-- GARAGE -->
+      <div id="ap-garage" class="admin-content hidden">
+        <div class="admin-card">
+          <div class="admin-card-header"><div class="admin-card-title">Informations du garage</div><button class="btn btn-primary btn-sm" onclick="saveGarageInfo()">&#10003; Sauvegarder</button></div>
+          <div style="padding:20px">
+            <div class="garage-form-grid">
+              <div class="form-group"><label class="form-label">Nom du garage *</label><input type="text" class="form-input" id="g-nom" placeholder="MAROU NEGOCE AUTO"></div>
+              <div class="form-group"><label class="form-label">Slogan</label><input type="text" class="form-input" id="g-slogan" placeholder="Specialiste vehicules occasion"></div>
+              <div class="form-group"><label class="form-label">Telephone *</label><input type="text" class="form-input" id="g-tel" placeholder="+33 6 XX XX XX XX"></div>
+              <div class="form-group"><label class="form-label">WhatsApp</label><input type="text" class="form-input" id="g-wa" placeholder="+33 6 XX XX XX XX"></div>
+              <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" id="g-email" placeholder="contact@marou-auto.fr"></div>
+              <div class="form-group"><label class="form-label">Horaires</label><input type="text" class="form-input" id="g-horaires" placeholder="Lun-Sam : 9h-19h"></div>
+              <div class="form-group full"><label class="form-label">Adresse</label><input type="text" class="form-input" id="g-adresse" placeholder="123 rue de la Republique, 75001 Paris"></div>
+              <div class="form-group full"><label class="form-label">Description (page A propos)</label><textarea class="form-textarea" id="g-desc" rows="3" placeholder="Votre presentation..."></textarea></div>
+              <div class="form-group"><label class="form-label">Annees experience</label><input type="text" class="form-input" id="g-stat1" placeholder="15+"></div>
+              <div class="form-group"><label class="form-label">Vehicules stock</label><input type="text" class="form-input" id="g-stat2" placeholder="80+"></div>
+              <div class="form-group full"><label class="form-label">Mot de passe admin</label><input type="password" class="form-input" id="g-pwd" placeholder="Laisser vide pour conserver l'actuel"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VEHICULES -->
+      <div id="ap-vehicules" class="admin-content hidden">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div class="admin-card-title" id="veh-table-label">0 vehicules</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input class="admin-search" placeholder="Rechercher..." oninput="filterVehTable(this.value)">
+              <button class="btn btn-primary btn-sm" onclick="openVehModal()">+ Ajouter</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Photo</th><th>Vehicule</th><th>Annee</th><th>Km</th><th>Prix</th><th>Type</th><th>Statut</th><th>Actions</th></tr></thead>
+              <tbody id="veh-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MESSAGES -->
+      <div id="ap-messages" class="admin-content hidden">
+        <div class="admin-card">
+          <div class="admin-card-header"><div class="admin-card-title">Messages clients</div><button class="btn btn-sm btn-outline" onclick="clearMessages()">Tout effacer</button></div>
+          <div id="messages-list"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL VEHICULE -->
+<div class="modal-backdrop" id="veh-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="veh-modal-title">Ajouter un vehicule</div>
+      <button class="modal-close" onclick="closeVehModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Marque *</label><input class="form-input" id="v-marque" placeholder="ex: Renault"></div>
+        <div class="form-group"><label class="form-label">Modele *</label><input class="form-input" id="v-modele" placeholder="ex: Clio 5"></div>
+        <div class="form-group"><label class="form-label">Annee *</label><input class="form-input" type="number" id="v-annee" placeholder="2021"></div>
+        <div class="form-group"><label class="form-label">Kilometrage *</label><input class="form-input" type="number" id="v-km" placeholder="28000"></div>
+        <div class="form-group"><label class="form-label">Prix (EUR) *</label><input class="form-input" type="number" id="v-prix" placeholder="11900"></div>
+        <div class="form-group"><label class="form-label">Prix barre (optionnel)</label><input class="form-input" type="number" id="v-prixold" placeholder="13500"></div>
+        <div class="form-group"><label class="form-label">Type</label>
+          <select class="form-input" id="v-type"><option>Citadine</option><option>Berline</option><option>SUV</option><option>Break</option><option>Utilitaire</option><option>Coupe</option><option>Monospace</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Carburant</label>
+          <select class="form-input" id="v-carb"><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Electrique</option><option>GPL</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Boite</label>
+          <select class="form-input" id="v-boite"><option>Manuelle</option><option>Automatique</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Puissance (ch)</label><input class="form-input" type="number" id="v-puiss" placeholder="100"></div>
+        <div class="form-group"><label class="form-label">Couleur</label><input class="form-input" id="v-couleur" placeholder="Gris Platine"></div>
+        <div class="form-group"><label class="form-label">Garantie</label>
+          <select class="form-input" id="v-garantie"><option>12 mois</option><option>6 mois</option><option>3 mois</option><option>Sans garantie</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Controle technique</label><input class="form-input" id="v-ct" placeholder="OK 06/2026"></div>
+        <div class="form-group"><label class="form-label">Nb proprietaires</label><input class="form-input" type="number" id="v-proprio" placeholder="1" value="1"></div>
+        <div class="form-group"><label class="form-label">Statut</label>
+          <select class="form-input" id="v-status"><option value="dispo">Disponible</option><option value="reserve">Reserve</option><option value="vendu">Vendu</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Mise en avant</label>
+          <select class="form-input" id="v-new"><option value="false">Non</option><option value="true">Nouveau</option></select>
+        </div>
+        <div class="form-group full"><label class="form-label">Description</label><textarea class="form-textarea" id="v-desc" rows="2" placeholder="Description du vehicule..."></textarea></div>
+        <div class="form-group full">
+          <label class="form-label">Photos — URLs des images (une par ligne)</label>
+          <textarea class="form-textarea" id="v-photos" rows="4" placeholder="https://exemple.com/photo1.jpg&#10;https://exemple.com/photo2.jpg&#10;&#10;Astuce : uploadez vos photos sur Google Photos, imgbb.com ou imgur.com et copiez les liens ici"></textarea>
+          <div style="font-size:11px;color:var(--gray);margin-top:4px">&#128161; Conseil : utilisez <strong>imgbb.com</strong> (gratuit) pour heberger vos photos et copiez les liens</div>
+          <div class="photos-list" id="photos-preview"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeVehModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="saveVehicule()">&#10003; Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  STORAGE
+// ═══════════════════════════════════════════════════════
+var KEYS = {cars:'mna_cars_v1', garage:'mna_garage_v1', msgs:'mna_msgs_v1', pwd:'mna_pwd_v1'};
+function sGet(k){try{var r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch(e){return null;}}
+function sSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+// ═══════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════
+var CARS = sGet(KEYS.cars) || [
+  {id:1,marque:"Renault",modele:"Clio 5",annee:2021,km:28000,prix:11900,prixOld:null,type:"Citadine",carburant:"Essence",boite:"Manuelle",puissance:100,couleur:"Gris Platine",garantie:"12 mois",ct:"OK 02/2026",proprio:1,isNew:true,promo:false,status:"dispo",desc:"Tres bon etat general, entretien suivi.",photos:[]},
+  {id:2,marque:"Peugeot",modele:"3008 GT Line",annee:2020,km:47000,prix:22500,prixOld:24900,type:"SUV",carburant:"Diesel",boite:"Automatique",puissance:130,couleur:"Rouge Elixir",garantie:"12 mois",ct:"OK 11/2025",proprio:1,isNew:false,promo:true,status:"dispo",desc:"Full options, toit panoramique.",photos:[]},
+  {id:3,marque:"BMW",modele:"Serie 1 120d",annee:2019,km:62000,prix:19800,prixOld:null,type:"Berline",carburant:"Diesel",boite:"Automatique",puissance:190,couleur:"Blanc Alpin",garantie:"12 mois",ct:"OK 06/2025",proprio:2,isNew:false,promo:false,status:"dispo",desc:"Vehicule sportif en excellent etat.",photos:[]},
+  {id:4,marque:"Toyota",modele:"Yaris Hybride",annee:2022,km:18000,prix:17800,prixOld:null,type:"Citadine",carburant:"Hybride",boite:"Automatique",puissance:116,couleur:"Vert Olivine",garantie:"12 mois",ct:"OK 03/2027",proprio:1,isNew:true,promo:false,status:"dispo",desc:"Economique et ecologique.",photos:[]}
+];
+
+var GARAGE = sGet(KEYS.garage) || {nom:"MAROU NEGOCE AUTO",slogan:"Specialiste vehicules occasion",tel:"",wa:"",email:"",horaires:"Lun-Sam : 9h-19h",adresse:"",desc:"Votre specialiste vehicules occasion depuis plus de 15 ans.",stat1:"15+",stat2:"80+",pwd:"admin2025"};
+
+var MSGS = sGet(KEYS.msgs) || [];
+var lastPubPage = 'home';
+var currentCatFilter = 'all';
+var editingVehId = null;
+
+// ═══════════════════════════════════════════════════════
+//  SEARCH SUGGESTIONS
+// ═══════════════════════════════════════════════════════
+var MARQUES = ["Renault","Peugeot","Citroen","BMW","Mercedes","Audi","Volkswagen","Toyota","Ford","Nissan","Hyundai","Kia","Seat","Skoda","Opel","Fiat","Dacia","Volvo","Mazda","Honda","Alfa Romeo","Jeep","Land Rover","Porsche","Lexus"];
+var TYPES = ["Citadine","Berline","SUV","Break","Utilitaire","Coupe","Monospace","Cabriolet"];
+var PRIX_S = [5000,8000,10000,12000,15000,18000,20000,25000,30000,35000,40000,50000];
+var KM_S   = [20000,30000,50000,60000,80000,100000,120000,150000];
+
+function getModeles(){
+  var pool = [];
+  CARS.forEach(function(c){if(pool.indexOf(c.modele)<0)pool.push(c.modele);});
+  return pool;
+}
+
+function hl(text,q){
+  if(!q)return text;
+  var i=text.toLowerCase().indexOf(q.toLowerCase());
+  if(i<0)return text;
+  return text.slice(0,i)+'<span class="sug-match">'+text.slice(i,i+q.length)+'</span>'+text.slice(i+q.length);
+}
+
+function suggest(field){
+  var inp = document.getElementById('s-'+field);
+  var sug = document.getElementById('sug-'+field);
+  var q = inp.value.trim();
+  var items = [];
+  if(!q){sug.classList.remove('open');sug.innerHTML='';return;}
+  if(field==='marque') items = MARQUES.filter(function(m){return m.toLowerCase().indexOf(q.toLowerCase())>=0;});
+  else if(field==='modele') items = getModeles().filter(function(m){return m.toLowerCase().indexOf(q.toLowerCase())>=0;});
+  else if(field==='type') items = TYPES.filter(function(t){return t.toLowerCase().indexOf(q.toLowerCase())>=0;});
+  else if(field==='prix'){
+    var n=parseInt(q.replace(/\D/g,''))||0;
+    items=PRIX_S.filter(function(p){return !n||String(p).indexOf(String(n))>=0;}).map(function(p){return p.toLocaleString('fr-FR')+' EUR';});
+    if(!items.length&&n>0)items=[n.toLocaleString('fr-FR')+' EUR'];
+  } else if(field==='km'){
+    var n2=parseInt(q.replace(/\D/g,''))||0;
+    items=KM_S.filter(function(k){return !n2||String(k).indexOf(String(n2))>=0;}).map(function(k){return k.toLocaleString('fr-FR')+' km';});
+    if(!items.length&&n2>0)items=[n2.toLocaleString('fr-FR')+' km'];
+  }
+  if(!items.length){sug.classList.remove('open');sug.innerHTML='';return;}
+  sug.innerHTML=items.slice(0,7).map(function(item){return '<div class="sug-item" onmousedown="pickSug(\''+field+'\',\''+item+'\')">'+hl(item,q)+'</div>';}).join('');
+  sug.classList.add('open');
+}
+
+function pickSug(f,v){document.getElementById('s-'+f).value=v;document.getElementById('sug-'+f).classList.remove('open');}
+function closeSug(f,d){setTimeout(function(){var e=document.getElementById('sug-'+f);if(e)e.classList.remove('open');},d);}
+
+// ═══════════════════════════════════════════════════════
+//  SEARCH
+// ═══════════════════════════════════════════════════════
+function doSearch(){
+  var marque=document.getElementById('s-marque').value.trim();
+  var modele=document.getElementById('s-modele').value.trim();
+  var type=document.getElementById('s-type').value.trim();
+  var prix=parseInt(document.getElementById('s-prix').value.replace(/\D/g,''))||999999;
+  var km=parseInt(document.getElementById('s-km').value.replace(/\D/g,''))||999999;
+  showPubPage('catalogue');
+  document.querySelectorAll('.filter-chip').forEach(function(c){c.classList.remove('active');});
+  var chips=document.querySelectorAll('.filter-chip');if(chips[0])chips[0].classList.add('active');
+  currentCatFilter='all';
+  var list=CARS.filter(function(c){
+    if(c.status==='vendu')return false;
+    if(marque&&c.marque.toLowerCase().indexOf(marque.toLowerCase())<0)return false;
+    if(modele&&c.modele.toLowerCase().indexOf(modele.toLowerCase())<0)return false;
+    if(type&&c.type.toLowerCase().indexOf(type.toLowerCase())<0)return false;
+    if(c.prix>prix)return false;
+    if(c.km>km)return false;
+    return true;
+  });
+  renderGrid(list,'cat-grid');
+  var el=document.getElementById('cat-count');
+  if(el)el.textContent=list.length+' vehicule'+(list.length!==1?'s':'');
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER HELPERS
+// ═══════════════════════════════════════════════════════
+function fp(p){return p.toLocaleString('fr-FR')+' €';}
+
+function carCardHTML(c, onclick){
+  var photo = c.photos&&c.photos.length ? '<img class="car-photo" src="'+c.photos[0]+'" alt="'+c.marque+' '+c.modele+'" onerror="this.parentNode.innerHTML=\'<div class=car-photo-placeholder>&#128663;</div>\'">' : '<div class="car-photo-placeholder">&#128663;</div>';
+  var badges = '';
+  if(c.isNew) badges+='<span class="badge badge-new">Nouveau</span>';
+  if(c.promo) badges+='<span class="badge badge-promo">Promo</span>';
+  if(c.status==='reserve') badges+='<span class="badge badge-reserve">Reserve</span>';
+  if(c.status==='vendu') badges+='<span class="badge badge-vendu">Vendu</span>';
+  var old = c.prixOld?'<span class="car-price-old">'+fp(c.prixOld)+'</span>':'';
+  return '<div class="car-card" onclick="'+onclick+'">'
+    +'<div style="position:relative">'+photo+(badges?'<div style="position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap">'+badges+'</div>':'')+'</div>'
+    +'<div class="car-body">'
+    +'<div class="car-name">'+c.marque+' '+c.modele+'</div>'
+    +'<div class="car-specs"><span>'+c.annee+'</span><span>'+c.km.toLocaleString('fr-FR')+' km</span><span>'+c.carburant+'</span></div>'
+    +'<div class="car-price-row"><div><span class="car-price">'+fp(c.prix)+'</span>'+old+'</div>'
+    +'<span class="car-warranty">'+c.garantie+'</span></div>'
+    +'</div></div>';
+}
+
+function renderGrid(cars, id){
+  var el=document.getElementById(id);if(!el)return;
+  var vis=cars.filter(function(c){return c.status!=='vendu';});
+  if(!vis.length){el.innerHTML='<div style="grid-column:span 4;padding:32px;text-align:center;color:var(--gray)">Aucun vehicule pour ces criteres.</div>';return;}
+  el.innerHTML=vis.map(function(c){return carCardHTML(c,'showDetail('+c.id+')');}).join('');
+}
+
+function renderHome(){
+  renderGrid(CARS.filter(function(c){return c.isNew&&c.status==='dispo';}).slice(0,4),'home-new-grid');
+  renderGrid(CARS.filter(function(c){return c.promo&&c.status==='dispo';}),'home-promo-grid');
+}
+
+function renderCatalogue(f){
+  var list = f==='all' ? CARS : f==='promo' ? CARS.filter(function(c){return c.promo;}) : CARS.filter(function(c){return c.type===f;});
+  renderGrid(list,'cat-grid');
+  var el=document.getElementById('cat-count');
+  if(el)el.textContent=list.filter(function(c){return c.status!=='vendu';}).length+' vehicule'+(list.length!==1?'s':'');
+}
+
+function filterCat(type,btn){
+  currentCatFilter=type;
+  document.querySelectorAll('.filter-chip').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  renderCatalogue(type);
+}
+
+// ═══════════════════════════════════════════════════════
+//  DETAIL
+// ═══════════════════════════════════════════════════════
+function showDetail(id){
+  var c=CARS.find(function(x){return x.id===id;});if(!c)return;
+  var photos=c.photos&&c.photos.length?c.photos:[];
+  var mainPhoto=photos.length?'<img class="gallery-main-img" src="'+photos[0]+'" alt="'+c.marque+'" onerror="this.outerHTML=\'<div class=gallery-main-ph>&#128663;</div>\'">':'<div class="gallery-main-ph">&#128663;</div>';
+  var thumbs=photos.slice(1,3).map(function(p){return '<img class="gallery-thumb-img" src="'+p+'" alt="photo" onerror="this.style.display=\'none\'">';}).join('');
+  var tel=GARAGE.tel||'Non renseigne';
+  var wa=GARAGE.wa||GARAGE.tel||'Non renseigne';
+  document.getElementById('detail-content').innerHTML=
+    '<div>'
+    +'<div class="detail-gallery">'+mainPhoto+thumbs+'</div>'
+    +'<div class="detail-title">'+c.marque+' '+c.modele+'</div>'
+    +'<div class="detail-sub">'+c.annee+' &bull; '+c.km.toLocaleString('fr-FR')+' km &bull; '+c.type+' &bull; '+c.boite+'</div>'
+    +'<div class="detail-price">'+fp(c.prix)+(c.prixOld?'<small>'+fp(c.prixOld)+'</small>':'')+'</div>'
+    +'<div class="spec-grid">'
+    +'<div class="spec-item"><div class="spec-label">Carburant</div><div class="spec-value">'+c.carburant+'</div></div>'
+    +'<div class="spec-item"><div class="spec-label">Puissance</div><div class="spec-value">'+c.puissance+' ch</div></div>'
+    +'<div class="spec-item"><div class="spec-label">Boite</div><div class="spec-value">'+c.boite+'</div></div>'
+    +'<div class="spec-item"><div class="spec-label">Couleur</div><div class="spec-value">'+c.couleur+'</div></div>'
+    +'<div class="spec-item"><div class="spec-label">Annee</div><div class="spec-value">'+c.annee+'</div></div>'
+    +'<div class="spec-item"><div class="spec-label">Kilometrage</div><div class="spec-value">'+c.km.toLocaleString('fr-FR')+' km</div></div>'
+    +'</div>'
+    +'<div class="history-block"><div class="history-title">Historique & Garanties</div>'
+    +'<div class="history-item"><div class="history-dot"></div><span>CT : '+c.ct+'</span></div>'
+    +'<div class="history-item"><div class="history-dot"></div><span>'+c.proprio+' proprietaire'+(c.proprio>1?'s':'')+'</span></div>'
+    +'<div class="history-item"><div class="history-dot"></div><span>Garantie : '+c.garantie+'</span></div>'
+    +'<div class="history-item"><div class="history-dot"></div><span>Prix TTC — aucun frais cache</span></div>'
+    +(c.desc?'<div class="history-item"><div class="history-dot"></div><span>'+c.desc+'</span></div>':'')
+    +'</div></div>'
+    +'<div>'
+    +'<div class="contact-card"><div class="contact-title">Interesse ?</div>'
+    +'<button class="contact-action action-call" onclick="showToast(\'Appelez : '+tel+'\')">&#128222; Appeler — '+tel+'</button>'
+    +'<button class="contact-action action-wa" onclick="showToast(\'WhatsApp : '+wa+'\')">&#128172; WhatsApp</button>'
+    +'<div class="contact-form">'
+    +'<div class="form-group"><label class="form-label">Nom</label><input type="text" class="form-input" id="d-nom" placeholder="Votre nom"></div>'
+    +'<div class="form-group"><label class="form-label">Telephone</label><input type="text" class="form-input" id="d-tel" placeholder="06..."></div>'
+    +'<div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" id="d-msg" rows="3">Je suis interesse par ce vehicule ('+c.marque+' '+c.modele+' - '+fp(c.prix)+'). Pouvez-vous me recontacter ?</textarea></div>'
+    +'<button class="form-submit" onclick="sendDetailMsg('+c.id+')">Envoyer ma demande</button>'
+    +'</div></div></div>';
+  showPubPage('detail');
+}
+
+// ═══════════════════════════════════════════════════════
+//  CONTACT MESSAGES
+// ═══════════════════════════════════════════════════════
+function sendDetailMsg(vid){
+  var nom=document.getElementById('d-nom').value.trim();
+  var tel=document.getElementById('d-tel').value.trim();
+  var msg=document.getElementById('d-msg').value.trim();
+  if(!nom){showToast('Renseignez votre nom');return;}
+  var c=CARS.find(function(x){return x.id===vid;});
+  MSGS.unshift({id:Date.now(),nom:nom,tel:tel,msg:msg,vehicle:c?c.marque+' '+c.modele:'',time:new Date().toLocaleString('fr-FR'),read:false});
+  sSet(KEYS.msgs,MSGS);
+  showToast('Message envoye ! Reponse sous 2h.');
+  updateBadges();
+}
+
+function sendContactMsg(){
+  var nom=document.getElementById('c-nom').value.trim();
+  var tel=document.getElementById('c-tel').value.trim();
+  var sujet=document.getElementById('c-sujet').value;
+  var msg=document.getElementById('c-msg').value.trim();
+  if(!nom){showToast('Renseignez votre nom');return;}
+  MSGS.unshift({id:Date.now(),nom:nom,tel:tel,msg:sujet+(msg?'\n'+msg:''),vehicle:'',time:new Date().toLocaleString('fr-FR'),read:false});
+  sSet(KEYS.msgs,MSGS);
+  showToast('Message envoye ! Nous vous recontactons sous 24h.');
+  document.getElementById('c-nom').value='';document.getElementById('c-tel').value='';document.getElementById('c-msg').value='';
+  updateBadges();
+}
+
+// ═══════════════════════════════════════════════════════
+//  PAGE ROUTING
+// ═══════════════════════════════════════════════════════
+function showPubPage(name){
+  lastPubPage=(document.querySelector('#site-public .page.active')||{id:'pub-home'}).id.replace('pub-','');
+  document.querySelectorAll('#site-public .page').forEach(function(p){p.classList.remove('active');});
+  var el=document.getElementById('pub-'+name);if(el)el.classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active');});
+  var map={home:'Accueil',catalogue:'Catalogue',about:'A propos',contact:'Contact'};
+  document.querySelectorAll('.nav-link').forEach(function(l){if(l.textContent.trim()===map[name])l.classList.add('active');});
+  if(name==='catalogue')renderCatalogue(currentCatFilter);
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════════════════
+//  ADMIN LOGIN
+// ═══════════════════════════════════════════════════════
+function showAdminLogin(){
+  document.getElementById('site-public').classList.add('hidden');
+  document.getElementById('admin-login').classList.remove('hidden');
+  document.getElementById('admin-panel').classList.add('hidden');
+  setTimeout(function(){document.getElementById('admin-pwd').focus();},100);
+}
+
+function doAdminLogin(){
+  var pwd=document.getElementById('admin-pwd').value;
+  var stored=sGet(KEYS.pwd)||GARAGE.pwd||'admin2025';
+  if(pwd===stored||pwd===GARAGE.pwd||pwd==='admin2025'){
+    document.getElementById('admin-login').classList.add('hidden');
+    document.getElementById('admin-panel').classList.remove('hidden');
+    document.getElementById('site-public').classList.add('hidden');
+    document.getElementById('admin-pwd').value='';
+    document.getElementById('login-err').style.display='none';
+    initAdmin();
+  } else {
+    document.getElementById('login-err').style.display='block';
+    document.getElementById('admin-pwd').value='';
+  }
+}
+
+function hideAdmin(){
+  document.getElementById('admin-login').classList.add('hidden');
+  document.getElementById('admin-panel').classList.add('hidden');
+  document.getElementById('site-public').classList.remove('hidden');
+  renderHome();
+  applyGarageInfo();
+}
+
+// ═══════════════════════════════════════════════════════
+//  ADMIN PANELS
+// ═══════════════════════════════════════════════════════
+function showAdminPanel(name, btn){
+  document.querySelectorAll('[id^=ap-]').forEach(function(p){p.classList.add('hidden');});
+  var el=document.getElementById('ap-'+name);if(el)el.classList.remove('hidden');
+  document.querySelectorAll('.admin-nav-item').forEach(function(b){b.classList.remove('active');});
+  if(btn)btn.classList.add('active');
+  var titles={dashboard:'Tableau de bord',garage:'Mon garage',vehicules:'Gestion des vehicules',messages:'Messages clients'};
+  document.getElementById('admin-topbar-title').textContent=titles[name]||name;
+  document.getElementById('admin-topbar-actions').innerHTML='';
+  if(name==='dashboard')renderDashboard();
+  if(name==='garage')loadGarageForm();
+  if(name==='vehicules')renderVehTable(CARS);
+  if(name==='messages')renderMessages();
+}
+
+function initAdmin(){
+  updateBadges();
+  showAdminPanel('dashboard',document.querySelector('.admin-nav-item'));
+}
+
+function updateBadges(){
+  var unread=MSGS.filter(function(m){return !m.read;}).length;
+  document.getElementById('veh-count-badge').textContent=CARS.length;
+  document.getElementById('msg-count-badge').textContent=unread||'';
+  if(!unread)document.getElementById('msg-count-badge').textContent='';
+}
+
+// ═══════════════════════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════════════════════
+function renderDashboard(){
+  var dispo=CARS.filter(function(c){return c.status==='dispo';});
+  var vendu=CARS.filter(function(c){return c.status==='vendu';});
+  var avg=dispo.length?Math.round(dispo.reduce(function(a,c){return a+c.prix;},0)/dispo.length):0;
+  document.getElementById('ds-stock').textContent=CARS.length;
+  document.getElementById('ds-dispo').textContent=dispo.length;
+  document.getElementById('ds-prix').textContent=avg?avg.toLocaleString('fr-FR')+' €':'—';
+  document.getElementById('ds-msg').textContent=MSGS.length;
+  document.getElementById('ds-vendu').textContent=vendu.length;
+  var tbody=document.getElementById('dash-veh-preview');
+  if(!CARS.length){tbody.innerHTML='<div style="padding:16px;color:var(--gray);font-size:13px">Aucun vehicule. Allez dans "Vehicules" pour en ajouter.</div>';return;}
+  var html='<div style="overflow-x:auto"><table><thead><tr><th>Vehicule</th><th>Prix</th><th>Km</th><th>Statut</th></tr></thead><tbody>';
+  CARS.slice(0,5).forEach(function(c){
+    var s=c.status==='dispo'?'<span class="status-badge status-dispo">Disponible</span>':c.status==='reserve'?'<span class="status-badge status-reserve">Reserve</span>':'<span class="status-badge status-vendu">Vendu</span>';
+    html+='<tr><td><strong>'+c.marque+' '+c.modele+'</strong> <span style="color:var(--gray);font-size:11px">'+c.annee+'</span></td><td style="font-weight:700">'+fp(c.prix)+'</td><td>'+c.km.toLocaleString('fr-FR')+' km</td><td>'+s+'</td></tr>';
+  });
+  html+='</tbody></table></div>';
+  tbody.innerHTML=html;
+  var msgEl=document.getElementById('dash-msg-preview');
+  if(!MSGS.length){msgEl.innerHTML='<div style="padding:16px;color:var(--gray);font-size:13px">Aucun message recu.</div>';return;}
+  var mhtml='';
+  MSGS.slice(0,3).forEach(function(m){
+    mhtml+='<div class="msg-item'+(m.read?'':' unread')+'">'
+      +'<div class="msg-avatar">'+m.nom.charAt(0).toUpperCase()+'</div>'
+      +'<div class="msg-content"><div class="msg-name">'+m.nom+'</div>'
+      +(m.vehicle?'<div class="msg-vehicle">Re: '+m.vehicle+'</div>':'')
+      +'<div class="msg-text">'+m.msg.substring(0,80)+'...</div></div>'
+      +'<div class="msg-time">'+m.time+'</div></div>';
+  });
+  msgEl.innerHTML=mhtml;
+}
+
+// ═══════════════════════════════════════════════════════
+//  GARAGE INFO
+// ═══════════════════════════════════════════════════════
+function loadGarageForm(){
+  document.getElementById('g-nom').value=GARAGE.nom||'';
+  document.getElementById('g-slogan').value=GARAGE.slogan||'';
+  document.getElementById('g-tel').value=GARAGE.tel||'';
+  document.getElementById('g-wa').value=GARAGE.wa||'';
+  document.getElementById('g-email').value=GARAGE.email||'';
+  document.getElementById('g-horaires').value=GARAGE.horaires||'';
+  document.getElementById('g-adresse').value=GARAGE.adresse||'';
+  document.getElementById('g-desc').value=GARAGE.desc||'';
+  document.getElementById('g-stat1').value=GARAGE.stat1||'';
+  document.getElementById('g-stat2').value=GARAGE.stat2||'';
+  document.getElementById('g-pwd').value='';
+}
+
+function saveGarageInfo(){
+  var newPwd=document.getElementById('g-pwd').value;
+  GARAGE.nom=document.getElementById('g-nom').value.trim()||GARAGE.nom;
+  GARAGE.slogan=document.getElementById('g-slogan').value.trim();
+  GARAGE.tel=document.getElementById('g-tel').value.trim();
+  GARAGE.wa=document.getElementById('g-wa').value.trim();
+  GARAGE.email=document.getElementById('g-email').value.trim();
+  GARAGE.horaires=document.getElementById('g-horaires').value.trim();
+  GARAGE.adresse=document.getElementById('g-adresse').value.trim();
+  GARAGE.desc=document.getElementById('g-desc').value.trim();
+  GARAGE.stat1=document.getElementById('g-stat1').value.trim();
+  GARAGE.stat2=document.getElementById('g-stat2').value.trim();
+  if(newPwd)GARAGE.pwd=newPwd;
+  sSet(KEYS.garage,GARAGE);
+  applyGarageInfo();
+  showToast('Informations sauvegardees !');
+}
+
+function applyGarageInfo(){
+  var nom=GARAGE.nom||'MAROU NEGOCE AUTO';
+  var parts=nom.split(' ');
+  document.getElementById('nav-brand').textContent=parts[0];
+  document.getElementById('nav-sub').textContent=parts.slice(1).join(' ')||'NEGOCE AUTO';
+  document.getElementById('footer-brand').textContent=nom;
+  document.getElementById('topbar-horaires').textContent=GARAGE.horaires||'Lun-Sam : 9h-19h';
+  document.getElementById('topbar-tel').textContent=GARAGE.tel?'Tel : '+GARAGE.tel:'Tel : Non renseigne';
+  document.getElementById('hero-title').textContent='vehicule ideal';
+  document.getElementById('hero-sub').textContent=GARAGE.slogan?GARAGE.slogan+' — Vehicules verifies et garantis.':'Vehicules verifies, garantis, au meilleur prix. Reprise et financement disponibles.';
+  document.getElementById('about-title').textContent=nom;
+  document.getElementById('about-desc').textContent=GARAGE.desc||'';
+  document.getElementById('about-stat1').textContent=GARAGE.stat1||'15+';
+  document.getElementById('about-stat2').textContent=GARAGE.stat2||'80+';
+  document.getElementById('contact-tel').textContent=GARAGE.tel||'Non renseigne';
+  document.getElementById('contact-wa').textContent=GARAGE.wa||GARAGE.tel||'Non renseigne';
+  document.getElementById('contact-email').textContent=GARAGE.email||'Non renseigne';
+  document.getElementById('contact-horaires').textContent=GARAGE.horaires||'Non renseigne';
+}
+
+// ═══════════════════════════════════════════════════════
+//  VEHICLES ADMIN
+// ═══════════════════════════════════════════════════════
+function renderVehTable(list){
+  var label=document.getElementById('veh-table-label');
+  if(label)label.textContent=list.length+' vehicule'+(list.length!==1?'s':'');
+  var tbody=document.getElementById('veh-table-body');if(!tbody)return;
+  if(!list.length){tbody.innerHTML='<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--gray)">Aucun vehicule. Cliquez sur "+ Ajouter".</td></tr>';return;}
+  tbody.innerHTML=list.map(function(c){
+    var thumb=c.photos&&c.photos.length?'<img src="'+c.photos[0]+'" style="width:48px;height:36px;object-fit:cover;border-radius:3px" onerror="this.outerHTML=\'<span style=font-size:20px>&#128663;</span>\'">':'<span style="font-size:20px">&#128663;</span>';
+    var s=c.status==='dispo'?'<span class="status-badge status-dispo">Disponible</span>':c.status==='reserve'?'<span class="status-badge status-reserve">Reserve</span>':'<span class="status-badge status-vendu">Vendu</span>';
+    return '<tr>'
+      +'<td>'+thumb+'</td>'
+      +'<td><strong>'+c.marque+' '+c.modele+'</strong>'+(c.isNew?'<span style="margin-left:5px;font-size:9px;background:#DCFCE7;color:#166534;padding:1px 5px;border-radius:2px;font-weight:700">NEW</span>':'')+'</td>'
+      +'<td>'+c.annee+'</td>'
+      +'<td>'+c.km.toLocaleString('fr-FR')+' km</td>'
+      +'<td style="font-weight:700;color:var(--accent2)">'+fp(c.prix)+'</td>'
+      +'<td>'+c.type+'</td>'
+      +'<td>'+s+'</td>'
+      +'<td><div class="action-btns">'
+      +'<button class="icon-btn edit" onclick="openEditVeh('+c.id+')">Modifier</button>'
+      +'<button class="icon-btn del" onclick="delVeh('+c.id+')">Supprimer</button>'
+      +'</div></td></tr>';
+  }).join('');
+}
+
+function filterVehTable(q){
+  var list=q?CARS.filter(function(c){return (c.marque+' '+c.modele+' '+c.type).toLowerCase().indexOf(q.toLowerCase())>=0;}):CARS;
+  renderVehTable(list);
+}
+
+function openVehModal(){
+  editingVehId=null;
+  document.getElementById('veh-modal-title').textContent='Ajouter un vehicule';
+  ['v-marque','v-modele','v-couleur','v-ct','v-desc'].forEach(function(f){document.getElementById(f).value='';});
+  ['v-annee','v-km','v-prix','v-prixold','v-puiss'].forEach(function(f){document.getElementById(f).value='';});
+  document.getElementById('v-proprio').value='1';
+  document.getElementById('v-type').value='Citadine';
+  document.getElementById('v-carb').value='Essence';
+  document.getElementById('v-boite').value='Manuelle';
+  document.getElementById('v-garantie').value='12 mois';
+  document.getElementById('v-status').value='dispo';
+  document.getElementById('v-new').value='false';
+  document.getElementById('v-photos').value='';
+  document.getElementById('photos-preview').innerHTML='';
+  document.getElementById('veh-modal').classList.add('open');
+}
+
+function openEditVeh(id){
+  var c=CARS.find(function(x){return x.id===id;});if(!c)return;
+  editingVehId=id;
+  document.getElementById('veh-modal-title').textContent='Modifier — '+c.marque+' '+c.modele;
+  document.getElementById('v-marque').value=c.marque;
+  document.getElementById('v-modele').value=c.modele;
+  document.getElementById('v-annee').value=c.annee;
+  document.getElementById('v-km').value=c.km;
+  document.getElementById('v-prix').value=c.prix;
+  document.getElementById('v-prixold').value=c.prixOld||'';
+  document.getElementById('v-couleur').value=c.couleur;
+  document.getElementById('v-ct').value=c.ct;
+  document.getElementById('v-puiss').value=c.puissance;
+  document.getElementById('v-proprio').value=c.proprio;
+  document.getElementById('v-desc').value=c.desc||'';
+  document.getElementById('v-type').value=c.type;
+  document.getElementById('v-carb').value=c.carburant;
+  document.getElementById('v-boite').value=c.boite;
+  document.getElementById('v-garantie').value=c.garantie;
+  document.getElementById('v-status').value=c.status;
+  document.getElementById('v-new').value=c.isNew?'true':'false';
+  document.getElementById('v-photos').value=(c.photos||[]).join('\n');
+  previewPhotos();
+  document.getElementById('veh-modal').classList.add('open');
+}
+
+function closeVehModal(){
+  document.getElementById('veh-modal').classList.remove('open');
+  editingVehId=null;
+}
+
+function previewPhotos(){
+  var urls=document.getElementById('v-photos').value.split('\n').map(function(u){return u.trim();}).filter(function(u){return u.length>0;});
+  var el=document.getElementById('photos-preview');
+  if(!urls.length){el.innerHTML='';return;}
+  el.innerHTML=urls.map(function(u,i){
+    return '<div class="photo-item"><img src="'+u+'" onerror="this.style.opacity=.3"><button class="photo-remove" onclick="removePhoto('+i+')">✕</button></div>';
+  }).join('');
+}
+
+function removePhoto(idx){
+  var urls=document.getElementById('v-photos').value.split('\n').map(function(u){return u.trim();}).filter(function(u){return u.length>0;});
+  urls.splice(idx,1);
+  document.getElementById('v-photos').value=urls.join('\n');
+  previewPhotos();
+}
+
+document.getElementById('v-photos').addEventListener('input',function(){previewPhotos();});
+
+function saveVehicule(){
+  var marque=document.getElementById('v-marque').value.trim();
+  var modele=document.getElementById('v-modele').value.trim();
+  var prix=parseInt(document.getElementById('v-prix').value)||0;
+  if(!marque||!modele||!prix){showToast('Renseignez au minimum : marque, modele et prix');return;}
+  var photos=document.getElementById('v-photos').value.split('\n').map(function(u){return u.trim();}).filter(function(u){return u.length>0;});
+  var data={
+    marque:marque,modele:modele,
+    annee:parseInt(document.getElementById('v-annee').value)||2020,
+    km:parseInt(document.getElementById('v-km').value)||0,
+    prix:prix,
+    prixOld:parseInt(document.getElementById('v-prixold').value)||null,
+    type:document.getElementById('v-type').value,
+    carburant:document.getElementById('v-carb').value,
+    boite:document.getElementById('v-boite').value,
+    puissance:parseInt(document.getElementById('v-puiss').value)||0,
+    couleur:document.getElementById('v-couleur').value.trim(),
+    garantie:document.getElementById('v-garantie').value,
+    ct:document.getElementById('v-ct').value.trim(),
+    proprio:parseInt(document.getElementById('v-proprio').value)||1,
+    status:document.getElementById('v-status').value,
+    isNew:document.getElementById('v-new').value==='true',
+    promo:!!(parseInt(document.getElementById('v-prixold').value)),
+    desc:document.getElementById('v-desc').value.trim(),
+    photos:photos
+  };
+  if(editingVehId){
+    var idx=CARS.findIndex(function(c){return c.id===editingVehId;});
+    if(idx>=0){CARS[idx]=Object.assign(CARS[idx],data);showToast('Vehicule mis a jour !');}
+  } else {
+    data.id=Date.now();
+    CARS.unshift(data);
+    showToast('Vehicule ajoute !');
+  }
+  sSet(KEYS.cars,CARS);
+  closeVehModal();
+  renderVehTable(CARS);
+  updateBadges();
+}
+
+function delVeh(id){
+  if(!confirm('Supprimer ce vehicule ?'))return;
+  var idx=CARS.findIndex(function(c){return c.id===id;});
+  if(idx>=0){var n=CARS[idx].marque+' '+CARS[idx].modele;CARS.splice(idx,1);sSet(KEYS.cars,CARS);renderVehTable(CARS);updateBadges();showToast(n+' supprime');}
+}
+
+// ═══════════════════════════════════════════════════════
+//  MESSAGES ADMIN
+// ═══════════════════════════════════════════════════════
+function renderMessages(){
+  MSGS.forEach(function(m){m.read=true;});
+  sSet(KEYS.msgs,MSGS);
+  updateBadges();
+  var el=document.getElementById('messages-list');
+  if(!MSGS.length){el.innerHTML='<div style="padding:20px;color:var(--gray);text-align:center">Aucun message recu.</div>';return;}
+  el.innerHTML=MSGS.map(function(m){
+    return '<div class="msg-item">'
+      +'<div class="msg-avatar">'+m.nom.charAt(0).toUpperCase()+'</div>'
+      +'<div class="msg-content"><div class="msg-name">'+m.nom+(m.tel?' — '+m.tel:'')+'</div>'
+      +(m.vehicle?'<div class="msg-vehicle">Vehicule : '+m.vehicle+'</div>':'')
+      +'<div class="msg-text">'+m.msg+'</div></div>'
+      +'<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><div class="msg-time">'+m.time+'</div>'
+      +'<button class="icon-btn del" onclick="deleteMsg('+m.id+')">Supprimer</button></div>'
+      +'</div>';
+  }).join('');
+}
+
+function deleteMsg(id){
+  MSGS=MSGS.filter(function(m){return m.id!==id;});
+  sSet(KEYS.msgs,MSGS);
+  renderMessages();
+  showToast('Message supprime');
+}
+
+function clearMessages(){
+  if(!confirm('Effacer tous les messages ?'))return;
+  MSGS=[];sSet(KEYS.msgs,MSGS);renderMessages();updateBadges();showToast('Messages effaces');
+}
+
+// ═══════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════
+var toastTimer;
+function showToast(msg){
+  var el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){el.classList.remove('show');},3200);
+}
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+applyGarageInfo();
+renderHome();
+renderCatalogue('all');
+updateBadges();
+</script>
+</body>
+</html>
